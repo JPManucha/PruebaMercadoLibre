@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Probar /mutant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="card">
+  <div class="nav">
+    <a href="/">Inicio</a>
+    <a href="/mutant.html">Probar /mutant</a>
+    <a href="/stats.html">Ver /stats</a>
+  </div>
+
+  <h1>Probar endpoint /mutant</h1>
+  <p>Ingresá una matriz NxN de ADN (solo letras <code>A</code>, <code>T</code>, <code>C</code>, <code>G</code>), una fila por línea.</p>
+
+  <textarea id="dnaInput" placeholder="Ejemplo:
+ATGCGA
+CAGTGC
+TTATGT
+AGAAGG
+CCCCTA
+TCACTG"></textarea>
+
+  <button onclick="sendMutant()">Verificar ADN</button>
+
+  <div id="result" class="result-box small">
+    Ingresá un ADN y presioná "Verificar ADN".
+  </div>
+</div>
+
+<script>
+  async function sendMutant() {
+      const raw = document.getElementById('dnaInput').value.trim();
+      const resultBox = document.getElementById('result');
+
+      if (!raw) {
+          resultBox.innerHTML = 'Por favor ingresa al menos una línea de ADN.';
+          return;
+      }
+
+      const dna = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+      try {
+          const resp = await fetch('/mutant', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ dna })
+          });
+
+          if (resp.status === 200) {
+              resultBox.innerHTML =
+                  '<span class="badge-ok">✅ ADN mutante</span><br>' +
+                  'El endpoint <code>/mutant</code> respondió <code>200 OK</code>.';
+          } else if (resp.status === 403) {
+              resultBox.innerHTML =
+                  '<span class="badge-error">🧬 ADN humano (no mutante)</span><br>' +
+                  'El endpoint respondió <code>403 Forbidden</code>.';
+          } else {
+              const text = await resp.text();
+              resultBox.innerHTML =
+                  '<span class="badge-error">⚠ Error ' + resp.status + '</span><br>' +
+                  '<pre>' + text + '</pre>';
+          }
+      } catch (e) {
+          resultBox.innerHTML =
+              '<span class="badge-error">⚠ Error de conexión</span><br>' +
+              ('' + e);
+      }
+  }
+</script>
+</body>
+</html>

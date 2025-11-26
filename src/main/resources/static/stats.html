@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estadísticas /stats</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="card">
+  <div class="nav">
+    <a href="/">Inicio</a>
+    <a href="/mutant.html">Probar /mutant</a>
+    <a href="/stats.html">Ver /stats</a>
+  </div>
+
+  <h1>Estadísticas de verificación de ADN</h1>
+  <p>Los datos se obtienen en tiempo real desde el endpoint <code>GET /stats</code>.</p>
+
+  <div class="result-box">
+    <div>ADN mutante: <strong id="mutants">-</strong></div>
+    <div>ADN humano: <strong id="humans">-</strong></div>
+    <div>Ratio (mutante/humano): <strong id="ratio">-</strong></div>
+  </div>
+
+  <p class="small">
+    El formato JSON devuelto por el endpoint es:
+  </p>
+  <pre id="rawJson">Cargando...</pre>
+</div>
+
+<script>
+  async function loadStats() {
+      const mutantsEl = document.getElementById('mutants');
+      const humansEl = document.getElementById('humans');
+      const ratioEl = document.getElementById('ratio');
+      const rawJsonEl = document.getElementById('rawJson');
+
+      try {
+          const resp = await fetch('/stats');
+          const data = await resp.json();
+
+          mutantsEl.textContent = data.count_mutant_dna;
+          humansEl.textContent = data.count_human_dna;
+          ratioEl.textContent = data.ratio.toFixed(2);
+
+          rawJsonEl.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+          rawJsonEl.textContent = 'Error al cargar /stats: ' + e;
+      }
+  }
+
+  loadStats();
+</script>
+</body>
+</html>

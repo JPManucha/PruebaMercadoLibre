@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mutant Detector 2025 - Manucha</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="card">
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/mutant.html">Probar /mutant</a>
+        <a href="/stats.html">Ver /stats</a>
+    </div>
+
+    <h1>Mutant Detector 2025 - Manucha</h1>
+    <p>API REST para detectar ADN mutante y obtener estadísticas de verificaciones.</p>
+
+    <h2>Endpoints principales</h2>
+
+    <div class="endpoint">
+        <span class="pill post">POST</span>
+        <code>/mutant</code>
+        <div>Recibe una matriz NxN de ADN y responde si es mutante.</div>
+    </div>
+
+    <div class="endpoint">
+        <span class="pill get">GET</span>
+        <code>/stats</code>
+        <div>Devuelve estadísticas de ADN mutante vs humano.</div>
+    </div>
+
+    <h2>Ejemplo de request a <code>/mutant</code></h2>
+    <pre>{
+  "dna": [
+    "ATGCGA",
+    "CAGTGC",
+    "TTATGT",
+    "AGAAGG",
+    "CCCCTA",
+    "TCACTG"
+  ]
+}</pre>
+
+    <p class="small">
+        Podés usar Postman, curl, Swagger UI (<code>/swagger-ui/index.html</code>) o las páginas
+        <strong>Probar /mutant</strong> y <strong>Ver /stats</strong> de este sitio.
+    </p>
+</div>
+</body>
+</html>
